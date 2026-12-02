@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حساب‌یار | مدیریت هوشمند هزینه‌های روزانه</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+  <!-- نوار ناوبری -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3.5 flex items-center justify-between">
+      <!-- لوگو -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shadow-sm shadow-emerald-500/20 group-hover:bg-emerald-600 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 0 0-2.25-2.25H15a3 3 0 1 1-6 0H5.25A2.25 2.25 0 0 0 3 12m18 0v6a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 9m18 0V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v3" />
+          </svg>
+        </div>
+        <span class="text-xl font-black tracking-tight text-slate-900">حساب‌<span class="text-emerald-600">یار</span></span>
+      </a>
+
+      <!-- لینک‌های منو (دسکتاپ) -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#features" class="hover:text-emerald-600 transition">ویژگی‌ها</a>
+        <a href="#how-it-works" class="hover:text-emerald-600 transition">نحوه کارکرد</a>
+        <a href="#testimonials" class="hover:text-emerald-600 transition">نظرات کاربران</a>
+        <a href="#faq" class="hover:text-emerald-600 transition">سوالات متداول</a>
+      </nav>
+
+      <!-- دکمه‌های اقدام بالا -->
+      <div class="flex items-center gap-2.5">
+        <a href="app.html" class="hidden sm:inline-flex text-sm font-semibold text-slate-700 hover:text-emerald-600 px-3 py-2 transition">
+          ورود به اپ
+        </a>
+        <button
+          type="button"
+          onclick="openAppModal()"
+          class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm shadow-emerald-600/20 transition cursor-pointer"
+        >
+          دانلود رایگان
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- بخش آغازین (Hero Section) -->
+  <section class="pt-12 pb-20 md:pt-20 md:pb-28 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- ستون متن -->
+      <div class="lg:col-span-7 text-right">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-700 text-xs font-bold mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          مخصوص فریلنسرها، دانشجویان و مدیریت مخارج شخصی
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-black text-slate-900 leading-[1.25] mb-6">
+          بالاخره بفهم پولت دقیقاً کجا خرج می‌شه، <span class="text-emerald-600">بدون فرمول‌های سخت!</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl">
+          مخارج روزانه‌ات رو در ۳ ثانیه ثبت کن، برای خرج‌های هفتگی سقف بذار و آخر ماه با خیال راحت پس‌انداز کن. بدون نیاز به دانش حسابداری یا وارد کردن اطلاعات بانکی.
+        </p>
+
+        <!-- دکمه‌های CTA اصلی -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-8">
+          <a
+            href="app.html"
+            class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-7 py-4 rounded-2xl shadow-lg shadow-emerald-600/20 transition text-base"
+          >
+            <span>شروع رایگان و ساخت اولین بودجه</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+            </svg>
+          </a>
+
+          <button
+            type="button"
+            onclick="openVideoModal()"
+            class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-slate-50 text-slate-700 font-bold px-6 py-4 rounded-2xl border border-slate-200 transition text-base cursor-pointer"
+          >
+            
+            <span>نحوه ی کارکرد در 1 دقیقه ⚡</span>
+          </button>
+        </div>
+
+        <!-- نکات اعتمادسازی سریع -->
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-500 font-medium">
+          <span class="flex items-center gap-1.5"><span class="text-emerald-600 font-bold">✓</span> کاملاً رایگان برای شروع</span>
+          <span class="flex items-center gap-1.5"><span class="text-emerald-600 font-bold">✓</span> نسخه اندروید، iOS و وب</span>
+          <span class="flex items-center gap-1.5"><span class="text-emerald-600 font-bold">✓</span> حفظ ۱۰۰٪ حریم خصوصی</span>
+        </div>
+      </div>
+
+      <!-- ستون موکاپ گوشی -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="relative w-full max-w-[330px]">
+          <!-- کارت شناور هشدار -->
+          <div class="hidden sm:flex items-center gap-3 bg-white p-3.5 rounded-2xl shadow-xl border border-amber-100 absolute -right-10 top-12 z-20">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold">!</div>
+            <div>
+              <p class="text-xs font-extrabold text-slate-800">هشدار بودجه کافه</p>
+              <p class="text-[11px] text-slate-500">۸۰٪ سقف هفتگی مصرف شد</p>
+            </div>
+          </div>
+
+          <!-- قاب گوشی -->
+          <div class="bg-slate-900 p-3 rounded-[2.6rem] shadow-2xl border-4 border-slate-800">
+            <div class="bg-slate-50 rounded-[2.1rem] p-4 overflow-hidden">
+              <!-- هدر داخل اپ -->
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <p class="text-[11px] text-slate-400">سلام، سارا 👋</p>
+                  <p class="text-xs font-bold text-slate-800">گزارش آذر ماه</p>
+                </div>
+                <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold flex items-center justify-center">س.م</span>
+              </div>
+
+              <!-- کارت موجودی -->
+              <div class="bg-slate-900 text-white p-4 rounded-2xl mb-4">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-[11px] text-slate-400">بودجه باقی‌مانده ماه</span>
+                  <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full">۶۴٪ مانده</span>
+                </div>
+                <p class="text-xl font-black mb-3">۷,۶۸۰,۰۰۰ <span class="text-xs font-normal text-slate-400">تومان</span></p>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="w-[36%] h-full bg-emerald-400 rounded-full"></div>
+                </div>
+              </div>
+
+              <!-- نمودار ستونی ساده -->
+              <div class="bg-white p-3.5 rounded-2xl border border-slate-100 mb-3.5">
+                <div class="flex justify-between items-center mb-3">
+                  <span class="text-xs font-bold text-slate-800">مخارج این هفته</span>
+                  <span class="text-[11px] font-bold text-emerald-600">۱,۱۵۰,۰۰۰ ت</span>
+                </div>
+                <div class="flex items-end justify-between gap-2 h-20 pt-2">
+                  <div class="w-full bg-emerald-100 rounded-t-md h-8"></div>
+                  <div class="w-full bg-emerald-200 rounded-t-md h-12"></div>
+                  <div class="w-full bg-amber-300 rounded-t-md h-16"></div>
+                  <div class="w-full bg-emerald-500 rounded-t-md h-14"></div>
+                  <div class="w-full bg-emerald-200 rounded-t-md h-10"></div>
+                  <div class="w-full bg-emerald-100 rounded-t-md h-6"></div>
+                </div>
+              </div>
+
+              <!-- تراکنش‌های اخیر -->
+              <div class="space-y-2">
+                <div class="bg-white p-2.5 rounded-xl border border-slate-100 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-amber-50 flex items-center justify-center text-sm">☕</span>
+                    <div>
+                      <p class="text-xs font-bold text-slate-800">قهوه و کیک</p>
+                      <p class="text-[10px] text-slate-400">امروز، ۱۰:۳۰</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold text-rose-500">۱۲۵,۰۰۰-</span>
+                </div>
+
+                <div class="bg-white p-2.5 rounded-xl border border-slate-100 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-sky-50 flex items-center justify-center text-sm">🚕</span>
+                    <div>
+                      <p class="text-xs font-bold text-slate-800">تاکسی اینترنتی</p>
+                      <p class="text-[10px] text-slate-400">دیروز، ۱۸:۱۵</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold text-rose-500">۸۵,۰۰۰-</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- کارت شناور پس‌انداز -->
+          <div class="hidden sm:flex items-center gap-2.5 bg-white p-3 rounded-2xl shadow-xl border border-emerald-100 absolute -left-8 bottom-8 z-20">
+            <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm">📈</div>
+            <div>
+              <p class="text-[11px] font-extrabold text-slate-800">پس‌انداز این ماه</p>
+              <p class="text-xs font-bold text-emerald-600">۲,۴۵۰,۰۰۰ تومان</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- بخش مسئله و راه‌حل -->
+  <section class="py-16 bg-white border-y border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-3">چرا دفترچه یادداشت و اکسل معمولاً نیمه‌کاره رها می‌شن؟</h2>
+        <p class="text-slate-600 text-sm sm:text-base">مدیریت پول نباید به اندازه خودِ کار کردن خسته‌کننده باشد.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+          <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl mb-4">🧾</div>
+          <h3 class="text-lg font-extrabold text-slate-900 mb-2">فراموش کردن خرج‌های ریز</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">قهوه، کرایه تاکسی و خریدهای کوچک روزانه، آخر ماه بخش بزرگی از درآمد رو بدون اینکه متوجه بشی می‌بلعند.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+          <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4">📊</div>
+          <h3 class="text-lg font-extrabold text-slate-900 mb-2">پیچیدگی نرم‌افزارهای حسابداری</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">برای مدیریت پول توجیبی یا درآمد فریلنسری، نیازی به ترازنامه، بدهکار و بستانکار و سرفصل‌های پیچیده نداری.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+          <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl mb-4">⏳</div>
+          <h3 class="text-lg font-extrabold text-slate-900 mb-2">غافلگیری در روزهای آخر ماه</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">بدون هشدار به‌موقع، تا قبل از تموم شدن موجودی متوجه سرعت خرج کردنت نمی‌شی.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ویژگی‌های کلیدی -->
+  <section id="features" class="py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">امکانات کاربردی</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-3 mb-3">همه‌چیز برای کنترل هوشمندانه دخل‌وخرج</h2>
+        <p class="text-slate-600 text-sm sm:text-base">طراحی‌شده برای سرعت، سادگی و تصمیم‌گیری بهتر درباره پولت.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white p-7 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mb-5">⚡</div>
+          <h3 class="text-xl font-extrabold text-slate-900 mb-3">ثبت هزینه در کمتر از ۳ ثانیه</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">فقط مبلغ رو بزن و آیکون دسته‌بندی رو انتخاب کن؛ بدون نیاز به فرم‌های طولانی و وقت‌گیر.</p>
+        </div>
+
+        <div class="bg-white p-7 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-5">🔔</div>
+          <h3 class="text-xl font-extrabold text-slate-900 mb-3">هشدار هوشمند سقف بودجه</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">وقتی به ۸۰ درصد بودجه ماهانه رسیدی، نوار وضعیت به رنگ نارنجی درمی‌آد تا حواست به بقیه ماه باشه.</p>
+        </div>
+
+        <div class="bg-white p-7 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl mb-5">🥧</div>
+          <h3 class="text-xl font-extrabold text-slate-900 mb-3">گزارش‌های تصویری و شفاف</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">با یک نگاه ببین بیشترین خرجت مربوط به خوراک بوده، حمل‌ونقل یا خریدهای شخصی.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- نحوه کارکرد در ۳ قدم -->
+  <section id="how-it-works" class="py-16 bg-white border-y border-slate-100">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-3">در کمتر از ۲ دقیقه شروع کن</h2>
+        <p class="text-slate-600 text-sm sm:text-base">بدون نیاز به ساخت حساب پیچیده یا اتصال کارت بانکی</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white font-black text-lg flex items-center justify-center mx-auto mb-4 shadow-md shadow-emerald-600/20">۱</div>
+          <h3 class="font-extrabold text-slate-900 mb-2">بودجه ماهانه‌ات رو تعیین کن</h3>
+          <p class="text-sm text-slate-600">مشخص کن این ماه حداکثر چقدر می‌خوای خرج کنی.</p>
+        </div>
+
+        <div class="text-center">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white font-black text-lg flex items-center justify-center mx-auto mb-4 shadow-md shadow-emerald-600/20">۲</div>
+          <h3 class="font-extrabold text-slate-900 mb-2">خرج‌های روزانه رو ثبت کن</h3>
+          <p class="text-sm text-slate-600">هر خریدی که انجام می‌دی رو در چند ثانیه وارد کن.</p>
+        </div>
+
+        <div class="text-center">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white font-black text-lg flex items-center justify-center mx-auto mb-4 shadow-md shadow-emerald-600/20">۳</div>
+          <h3 class="font-extrabold text-slate-900 mb-2">گزارش و باقی‌مانده رو ببین</h3>
+          <p class="text-sm text-slate-600">در هر لحظه ببین چقدر از بودجه‌ات باقی مونده.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- نظرات کاربران -->
+  <section id="testimonials" class="py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-3">تجربه کسانی که مخارجشان را مدیریت می‌کنند</h2>
+        <p class="text-slate-600 text-sm sm:text-base">بیش از ۱۲,۰۰۰ کاربر برای کنترل مخارج روزانه از حساب‌یار استفاده می‌کنند.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+          <p class="text-sm text-slate-700 leading-relaxed mb-4">«به‌عنوان فریلنسر همیشه با درآمدهای نامنظم مشکل داشتم. از وقتی از حساب‌یار استفاده می‌کنم، تونستم توی ۳ ماه اولین صندوق اضطراریم رو بسازم.»</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center">س.ک</div>
+            <div>
+              <p class="text-xs font-extrabold text-slate-900">سارا کریمی</p>
+              <p class="text-[11px] text-slate-400">طراح گرافیک و فریلنسر</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+          <p class="text-sm text-slate-700 leading-relaxed mb-4">«بهترین ویژگی‌اش اینه که شلوغ نیست. قبلاً چند تا اپ حسابداری نصب کردم و بعد دو روز پاک کردم، ولی این واقعاً سریع و ساده است.»</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-amber-100 text-amber-700 font-bold text-xs flex items-center justify-center">م.ر</div>
+            <div>
+              <p class="text-xs font-extrabold text-slate-900">محمد رضایی</p>
+              <p class="text-[11px] text-slate-400">دانشجوی مهندسی نرم‌افزار</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+          <p class="text-sm text-slate-700 leading-relaxed mb-4">«هشدار ۸۰ درصد بودجه خیلی به دادم رسید. الان وسط ماه متوجه می‌شم که خرج کافه و بیرون رفتنم زیاد شده و کنترلش می‌کنم.»</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-sky-100 text-sky-700 font-bold text-xs flex items-center justify-center">ن.ا</div>
+            <div>
+              <p class="text-xs font-extrabold text-slate-900">نگار احمدی</p>
+              <p class="text-[11px] text-slate-400">تولیدکننده محتوا</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- سوالات متداول (FAQ) -->
+  <section id="faq" class="py-16 bg-white border-t border-slate-100">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-black text-slate-900 text-center mb-10">سوالات پرتکرار</h2>
+
+      <div class="space-y-3" id="faqContainer">
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-right font-bold text-slate-800 flex items-center justify-between hover:bg-slate-50 transition cursor-pointer">
+            <span>آیا استفاده از نسخه پایه رایگان است؟</span>
+            <span class="text-emerald-600 text-xl font-bold faq-icon">+</span>
+          </button>
+          <div class="hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+            بله، تمام امکانات اصلی شامل تعیین بودجه ماهانه، ثبت نامحدود هزینه‌ها و مشاهده نمودار دسته‌بندی‌ها کاملاً رایگان است.
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-right font-bold text-slate-800 flex items-center justify-between hover:bg-slate-50 transition cursor-pointer">
+            <span>اطلاعات مالی من کجا ذخیره می‌شود؟</span>
+            <span class="text-emerald-600 text-xl font-bold faq-icon">+</span>
+          </button>
+          <div class="hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+            در نسخه تحت وب، تمام اطلاعات به‌صورت امن داخل حافظه مرورگر خودتان (LocalStorage) ذخیره می‌شود و به هیچ سرور خارجی ارسال نمی‌شود.
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-right font-bold text-slate-800 flex items-center justify-between hover:bg-slate-50 transition cursor-pointer">
+            <span>آیا نیاز به وارد کردن شماره کارت یا رمز بانکی هست؟</span>
+            <span class="text-emerald-600 text-xl font-bold faq-icon">+</span>
+          </button>
+          <div class="hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+            اصلاً! حساب‌یار به حساب بانکی شما متصل نمی‌شود و امنیت حساب‌های شما ۱۰۰٪ حفظ می‌ماند.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- دعوت به اقدام پایانی (Final CTA) -->
+  <section class="py-16 px-4 sm:px-6 bg-white">
+    <div class="max-w-5xl mx-auto rounded-3xl bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white p-8 sm:p-14 text-center shadow-xl">
+      <h2 class="text-2xl sm:text-4xl font-black mb-4">همین امروز کنترل پولت را به دست بگیر</h2>
+      <p class="text-emerald-100/90 text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-8">
+        نصب رایگان برای اندروید، iOS و نسخه وب؛ بدون نیاز به وارد کردن اطلاعات بانکی و آماده استفاده در کمتر از ۲ دقیقه.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button
+          type="button"
+          onclick="openAppModal()"
+          class="w-full sm:w-auto bg-white text-emerald-950 font-extrabold px-7 py-3.5 rounded-2xl hover:bg-emerald-50 transition shadow-lg cursor-pointer"
+        >
+          دریافت رایگان اپلیکیشن
+        </button>
+
+        <a
+          href="app.html"
+          class="w-full sm:w-auto bg-emerald-950/60 text-white font-bold px-7 py-3.5 rounded-2xl border border-white/25 hover:bg-emerald-950 transition"
+        >
+          ورود به نسخه تحت وب
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- فوتر -->
+  <footer class="bg-slate-950 text-slate-400 py-10 text-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2 text-white font-bold">
+        <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+        <span>حساب‌یار — دستیار شخصی مدیریت مخارج</span>
+      </div>
+      <div class="flex items-center gap-6 text-xs">
+        <a href="#features" class="hover:text-white transition">ویژگی‌ها</a>
+        <a href="#faq" class="hover:text-white transition">سوالات متداول</a>
+        <a href="app.html" class="text-emerald-400 hover:text-emerald-300 font-semibold transition">اجرای اپلیکیشن</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- مودال ۱: دریافت اپلیکیشن -->
+  <div
+    id="appDownloadModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="bg-white text-slate-900 w-full max-w-md rounded-3xl p-6 shadow-2xl border border-slate-100 relative text-right">
+      <button
+        type="button"
+        onclick="closeAppModal()"
+        aria-label="بستن پنجره"
+        class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <div class="mt-3">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 mb-3">
+          نسخه وب آماده استفاده
+        </span>
+
+        <h3 id="modalTitle" class="text-xl font-black text-slate-900 mb-2">
+          نسخه موبایل در حال تکمیل است؛ از نسخه وب شروع کن
+        </h3>
+
+        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+          در همین نسخه تحت وب می‌توانی بودجه‌ات را تعیین کنی، خرج‌های روزانه را ثبت کنی و اطلاعاتت را بدون نیاز به ثبت‌نام ذخیره نگه داری.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a
+            href="app.html"
+            class="flex-1 text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl transition"
+          >
+            شروع در نسخه وب
+          </a>
+          <button
+            type="button"
+            onclick="closeAppModal()"
+            class="py-3 px-4 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 font-semibold transition cursor-pointer"
+          >
+            فعلاً نه
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال ۲: راهنمای ویدیویی / دموی ۱ دقیقه‌ای -->
+  <div
+    id="videoDemoModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-white text-slate-900 w-full max-w-lg rounded-3xl p-6 shadow-2xl border border-slate-100 text-right">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-black text-slate-900">حساب‌یار چطور کار می‌کند؟</h3>
+        <button
+          type="button"
+          onclick="closeVideoModal()"
+          class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="bg-slate-900 text-white rounded-2xl p-5 mb-5 space-y-3 text-sm">
+        <div class="flex items-start gap-3">
+          <span class="w-6 h-6 rounded-full bg-emerald-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">۱</span>
+          <p><strong class="text-emerald-300">تعیین سقف بودجه:</strong> مثلاً ۱۰ میلیون تومان برای کل ماه وارد می‌کنی.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="w-6 h-6 rounded-full bg-emerald-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">۲</span>
+          <p><strong class="text-emerald-300">ثبت سریع خرج:</strong> عنوان، مبلغ و دسته‌بندی (مثل خوراک یا حمل‌ونقل) را می‌زنی.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="w-6 h-6 rounded-full bg-emerald-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">۳</span>
+          <p><strong class="text-emerald-300">کنترل زنده:</strong> نمودار دسته‌بندی‌ها و نوار هشدار به‌صورت خودکار به‌روز می‌شوند.</p>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-3">
+        <button type="button" onclick="closeVideoModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-sm font-semibold hover:bg-slate-50 cursor-pointer">
+          بستن
+        </button>
+        <a href="app.html" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">
+          همین الان امتحان کن
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // آکاردئون سوالات متداول
+    function toggleFaq(btn) {
+      const content = btn.nextElementSibling;
+      const icon = btn.querySelector('.faq-icon');
+      const isHidden = content.classList.contains('hidden');
+
+      content.classList.toggle('hidden');
+      icon.textContent = isHidden ? '−' : '+';
+    }
+
+    // کنترل مودال دانلود اپلیکیشن
+    const appDownloadModal = document.getElementById('appDownloadModal');
+    function openAppModal() {
+      appDownloadModal.classList.remove('hidden');
+      appDownloadModal.classList.add('flex');
+    }
+    function closeAppModal() {
+      appDownloadModal.classList.add('hidden');
+      appDownloadModal.classList.remove('flex');
+    }
+
+    // کنترل مودال ویدیوی معرفی
+    const videoDemoModal = document.getElementById('videoDemoModal');
+    function openVideoModal() {
+      videoDemoModal.classList.remove('hidden');
+      videoDemoModal.classList.add('flex');
+    }
+    function closeVideoModal() {
+      videoDemoModal.classList.add('hidden');
+      videoDemoModal.classList.remove('flex');
+    }
+
+    // بستن مودال‌ها با کلیک بیرون کادر یا کلید Esc
+    window.addEventListener('click', function (e) {
+      if (e.target === appDownloadModal) closeAppModal();
+      if (e.target === videoDemoModal) closeVideoModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeAppModal();
+        closeVideoModal();
+      }
+    });
+  </script>
+</body>
+</html>

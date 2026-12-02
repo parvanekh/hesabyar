@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اپلیکیشن حساب‌یار | مدیریت واقعی مخارج روزانه</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- هدر اپلیکیشن -->
+  <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-black shadow-sm">
+          ح
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-black text-slate-900 leading-tight">حساب‌<span class="text-emerald-600">یار</span></h1>
+          <p class="text-[11px] text-slate-400">ذخیره خودکار در مرورگر شما</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          type="button"
+          onclick="openBudgetModal()"
+          class="text-xs sm:text-sm font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3.5 py-2 rounded-xl transition cursor-pointer"
+        >
+          تنظیم سقف بودجه
+        </button>
+
+        <a
+          href="index.html"
+          class="text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/70 px-3.5 py-2 rounded-xl transition"
+        >
+          بازگشت به صفحه معرفی ←
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- بدنه اصلی داشبورد -->
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 flex-1">
+
+    <!-- کارت وضعیت بودجه ماهانه -->
+    <section id="budgetCard" class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg transition-colors">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <p class="text-xs text-slate-400 mb-1">بودجه باقی‌مانده این ماه</p>
+          <div class="flex items-baseline gap-2">
+            <span id="remainingAmount" class="text-3xl sm:text-4xl font-black tracking-tight">۰</span>
+            <span class="text-sm text-slate-400">تومان</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 text-xs">
+          <div class="bg-white/10 px-4 py-2.5 rounded-2xl">
+            <span class="text-slate-400 block mb-0.5">سقف بودجه ماه</span>
+            <span id="totalBudgetDisplay" class="font-bold text-sm">۱۰,۰۰۰,۰۰۰ تومان</span>
+          </div>
+          <div class="bg-white/10 px-4 py-2.5 rounded-2xl">
+            <span class="text-slate-400 block mb-0.5">کل هزینه‌های ثبت‌شده</span>
+            <span id="totalSpentDisplay" class="font-bold text-sm text-rose-300">۰ تومان</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- نوار پیشرفت مصرف بودجه -->
+      <div>
+        <div class="flex justify-between items-center text-xs mb-2">
+          <span id="budgetStatusText" class="font-semibold text-emerald-300">وضعیت بودجه متعادل است</span>
+          <span id="budgetPercentText" class="font-bold">۰٪ مصرف شده</span>
+        </div>
+        <div class="w-full h-3 bg-white/10 rounded-full overflow-hidden">
+          <div id="budgetProgressBar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش دو ستونه: فرم ثبت هزینه + گزارش دسته‌بندی‌ها -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- فرم ثبت هزینه جدید -->
+      <section class="lg:col-span-5 bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs">
+        <h2 class="text-lg font-black text-slate-900 mb-4">ثبت هزینه جدید</h2>
+
+        <form id="expenseForm" class="space-y-4">
+          <div>
+            <label for="titleInput" class="block text-xs font-bold text-slate-700 mb-1.5">بابت چه چیزی خرج شد؟</label>
+            <input
+              type="text"
+              id="titleInput"
+              required
+              placeholder="مثلاً: قهوه، تاکسی، خرید کتاب..."
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500"
+            />
+          </div>
+
+          <div>
+            <label for="amountInput" class="block text-xs font-bold text-slate-700 mb-1.5">مبلغ (تومان)</label>
+            <input
+              type="text"
+              id="amountInput"
+              inputmode="numeric"
+              required
+              placeholder="مثلاً: 120,000"
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-bold focus:outline-none focus:border-emerald-500 text-left"
+              dir="ltr"
+            />
+          </div>
+
+          <div>
+            <label for="categoryInput" class="block text-xs font-bold text-slate-700 mb-1.5">دسته‌بندی</label>
+            <select
+              id="categoryInput"
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-emerald-500"
+            >
+              <option value="خوراک و کافه">☕ خوراک و کافه</option>
+              <option value="حمل‌ونقل">🚕 حمل‌ونقل</option>
+              <option value="خرید و پوشاک">🛍️ خرید و پوشاک</option>
+              <option value="قبوض و اشتراک">📱 قبوض و اشتراک</option>
+              <option value="آموزش و کتاب">📚 آموزش و کتاب</option>
+              <option value="سایر موارد">📌 سایر موارد</option>
+            </select>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-sm transition cursor-pointer"
+          >
+            + ثبت هزینه
+          </button>
+        </form>
+      </section>
+
+      <!-- نمودار و تفکیک دسته‌بندی‌ها -->
+      <section class="lg:col-span-7 bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-black text-slate-900">تفکیک مخارج بر اساس دسته‌بندی</h2>
+            <span class="text-xs text-slate-400">به‌روزرسانی زنده</span>
+          </div>
+
+          <div id="categoryBreakdown" class="space-y-3.5">
+            <!-- توسط جاوااسکریپت پر می‌شود -->
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <span>برای تست سریع برنامه می‌توانی داده نمونه اضافه کنی:</span>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="addSampleData()"
+              class="text-emerald-700 bg-emerald-50 hover:bg-emerald-100 font-bold px-3 py-1.5 rounded-lg transition cursor-pointer"
+            >
+              + افزودن نمونه تستی
+            </button>
+            <button
+              type="button"
+              onclick="clearAllExpenses()"
+              class="text-rose-600 bg-rose-50 hover:bg-rose-100 font-bold px-3 py-1.5 rounded-lg transition cursor-pointer"
+            >
+              پاک کردن همه
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- لیست تراکنش‌ها -->
+    <section class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <h2 class="text-lg font-black text-slate-900">تاریخچه هزینه‌های ثبت‌شده</h2>
+
+        <div class="flex items-center gap-2">
+          <select
+            id="filterCategory"
+            onchange="renderApp()"
+            class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-slate-50 focus:outline-none"
+          >
+            <option value="همه">همه دسته‌بندی‌ها</option>
+            <option value="خوراک و کافه">خوراک و کافه</option>
+            <option value="حمل‌ونقل">حمل‌ونقل</option>
+            <option value="خرید و پوشاک">خرید و پوشاک</option>
+            <option value="قبوض و اشتراک">قبوض و اشتراک</option>
+            <option value="آموزش و کتاب">آموزش و کتاب</option>
+            <option value="سایر موارد">سایر موارد</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="expenseList" class="divide-y divide-slate-100">
+        <!-- لیست هزینه‌ها اینجا رندر می‌شود -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- مودال تنظیم سقف بودجه ماهانه -->
+  <div
+    id="budgetModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-slate-100 text-right">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-black text-slate-900">تغییر سقف بودجه ماهانه</h3>
+        <button
+          type="button"
+          onclick="closeBudgetModal()"
+          class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-500 mb-4 leading-relaxed">
+        حداکثر مبلغی که می‌خواهی در این ماه هزینه کنی را وارد کن تا هشدارها بر اساس آن محاسبه شوند.
+      </p>
+
+      <input
+        type="text"
+        id="budgetInput"
+        inputmode="numeric"
+        placeholder="مثلاً: 10,000,000"
+        class="w-full px-4 py-3 rounded-xl border border-slate-200 text-base font-bold mb-4 focus:outline-none focus:border-emerald-500 text-left"
+        dir="ltr"
+      />
+
+      <div class="flex gap-2.5">
+        <button
+          type="button"
+          onclick="saveBudget()"
+          class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition cursor-pointer"
+        >
+          ذخیره بودجه
+        </button>
+        <button
+          type="button"
+          onclick="closeBudgetModal()"
+          class="px-4 py-3 rounded-xl border border-slate-200 text-slate-600 font-semibold hover:bg-slate-50 cursor-pointer"
+        >
+          انصراف
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // کلیدهای ذخیره‌سازی در مرورگر
+    const STORAGE_EXPENSES_KEY = 'hesabyar_expenses_v1';
+    const STORAGE_BUDGET_KEY = 'hesabyar_budget_v1';
+
+    // خواندن اطلاعات از LocalStorage
+    let expenses = JSON.parse(localStorage.getItem(STORAGE_EXPENSES_KEY)) || [];
+    let monthlyBudget = Number(localStorage.getItem(STORAGE_BUDGET_KEY)) || 10000000;
+
+    // تبدیل اعداد فارسی/عربی به انگلیسی و پاک‌سازی کاما
+    function parseCleanNumber(str) {
+      if (!str) return 0;
+      const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
+      const arabicDigits = '٠١٢٣٤٥٦٧٨٩';
+      let normalized = String(str)
+        .replace(/[۰-۹]/g, d => persianDigits.indexOf(d))
+        .replace(/[٠-٩]/g, d => arabicDigits.indexOf(d))
+        .replace(/[^\d]/g, '');
+      return Number(normalized) || 0;
+    }
+
+    // فرمت‌دهی سه‌رقمی اعداد
+    function formatNumber(num) {
+      return Number(num).toLocaleString('en-US');
+    }
+
+    // فرمت خودکار هنگام تایپ مبلغ
+    function attachNumberFormatter(inputEl) {
+      inputEl.addEventListener('input', function () {
+        const raw = parseCleanNumber(this.value);
+        this.value = raw > 0 ? formatNumber(raw) : '';
+      });
+    }
+
+    attachNumberFormatter(document.getElementById('amountInput'));
+    attachNumberFormatter(document.getElementById('budgetInput'));
+
+    // آیکون هر دسته‌بندی
+    function getCategoryIcon(category) {
+      const icons = {
+        'خوراک و کافه': '☕',
+        'حمل‌ونقل': '🚕',
+        'خرید و پوشاک': '🛍️',
+        'قبوض و اشتراک': '📱',
+        'آموزش و کتاب': '📚',
+        'سایر موارد': '📌'
+      };
+      return icons[category] || '📌';
+    }
+
+    // ثبت هزینه جدید
+    document.getElementById('expenseForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const title = document.getElementById('titleInput').value.trim();
+      const amount = parseCleanNumber(document.getElementById('amountInput').value);
+      const category = document.getElementById('categoryInput').value;
+
+      if (!title || amount <= 0) return;
+
+      const newExpense = {
+        id: Date.now(),
+        title,
+        amount,
+        category,
+        date: new Date().toLocaleDateString('fa-IR')
+      };
+
+      expenses.unshift(newExpense);
+      saveAndRender();
+      this.reset();
+    });
+
+    // حذف یک هزینه
+    function deleteExpense(id) {
+      expenses = expenses.filter(item => item.id !== id);
+      saveAndRender();
+    }
+
+    // پاک کردن همه هزینه‌ها
+    function clearAllExpenses() {
+      if (expenses.length === 0) return;
+      expenses = [];
+      saveAndRender();
+    }
+
+    // افزودن داده‌های نمونه برای تست سریع
+    function addSampleData() {
+      const samples = [
+        { id: Date.now() + 1, title: 'قهوه و عصرانه', amount: 145000, category: 'خوراک و کافه', date: new Date().toLocaleDateString('fa-IR') },
+        { id: Date.now() + 2, title: 'تاکسی اینترنتی', amount: 95000, category: 'حمل‌ونقل', date: new Date().toLocaleDateString('fa-IR') },
+        { id: Date.now() + 3, title: 'خرید کتاب طراحی رابط کاربری', amount: 420000, category: 'آموزش و کتاب', date: new Date().toLocaleDateString('fa-IR') },
+        { id: Date.now() + 4, title: 'بسته اینترنت ماهانه', amount: 180000, category: 'قبوض و اشتراک', date: new Date().toLocaleDateString('fa-IR') }
+      ];
+      expenses = [...samples, ...expenses];
+      saveAndRender();
+    }
+
+    // مودال تنظیم بودجه
+    const budgetModal = document.getElementById('budgetModal');
+    function openBudgetModal() {
+      document.getElementById('budgetInput').value = formatNumber(monthlyBudget);
+      budgetModal.classList.remove('hidden');
+      budgetModal.classList.add('flex');
+    }
+    function closeBudgetModal() {
+      budgetModal.classList.add('hidden');
+      budgetModal.classList.remove('flex');
+    }
+    function saveBudget() {
+      const val = parseCleanNumber(document.getElementById('budgetInput').value);
+      if (val > 0) {
+        monthlyBudget = val;
+        localStorage.setItem(STORAGE_BUDGET_KEY, monthlyBudget);
+        renderApp();
+      }
+      closeBudgetModal();
+    }
+
+    window.addEventListener('click', function (e) {
+      if (e.target === budgetModal) closeBudgetModal();
+    });
+
+    // ذخیره در مرورگر و به‌روزرسانی صفحه
+    function saveAndRender() {
+      localStorage.setItem(STORAGE_EXPENSES_KEY, JSON.stringify(expenses));
+      renderApp();
+    }
+
+    // رندر کل رابط کاربری
+    function renderApp() {
+      const totalSpent = expenses.reduce((sum, item) => sum + item.amount, 0);
+      const remaining = monthlyBudget - totalSpent;
+      const percent = monthlyBudget > 0 ? Math.round((totalSpent / monthlyBudget) * 100) : 0;
+
+      document.getElementById('totalBudgetDisplay').textContent = `${formatNumber(monthlyBudget)} تومان`;
+      document.getElementById('totalSpentDisplay').textContent = `${formatNumber(totalSpent)} تومان`;
+      document.getElementById('remainingAmount').textContent = formatNumber(Math.max(remaining, 0));
+      document.getElementById('budgetPercentText').textContent = `${percent}٪ مصرف شده`;
+
+      const bar = document.getElementById('budgetProgressBar');
+      const statusText = document.getElementById('budgetStatusText');
+      const budgetCard = document.getElementById('budgetCard');
+
+      bar.style.width = `${Math.min(percent, 100)}%`;
+
+      // تغییر رنگ بر اساس درصد مصرف بودجه
+      if (percent >= 100) {
+        bar.className = 'h-full bg-rose-500 rounded-full transition-all duration-300';
+        statusText.className = 'font-bold text-rose-300';
+        statusText.textContent = '⚠️ سقف بودجه ماهانه رد شده است!';
+        budgetCard.className = 'bg-rose-950 text-white rounded-3xl p-6 sm:p-8 shadow-lg transition-colors';
+      } else if (percent >= 80) {
+        bar.className = 'h-full bg-amber-400 rounded-full transition-all duration-300';
+        statusText.className = 'font-bold text-amber-300';
+        statusText.textContent = '🔔 هشدار: به ۸۰٪ سقف بودجه نزدیک شدی';
+        budgetCard.className = 'bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg transition-colors';
+      } else {
+        bar.className = 'h-full bg-emerald-400 rounded-full transition-all duration-300';
+        statusText.className = 'font-semibold text-emerald-300';
+        statusText.textContent = '✓ وضعیت بودجه متعادل است';
+        budgetCard.className = 'bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg transition-colors';
+      }
+
+      // رندر نمودار دسته‌بندی‌ها
+      const breakdownEl = document.getElementById('categoryBreakdown');
+      const categories = ['خوراک و کافه', 'حمل‌ونقل', 'خرید و پوشاک', 'قبوض و اشتراک', 'آموزش و کتاب', 'سایر موارد'];
+
+      if (totalSpent === 0) {
+        breakdownEl.innerHTML = `<p class="text-sm text-slate-400 py-8 text-center">هنوز هزینه‌ای ثبت نشده است. اولین هزینه را از فرم کناری اضافه کن.</p>`;
+      } else {
+        breakdownEl.innerHTML = categories.map(cat => {
+          const catTotal = expenses.filter(e => e.category === cat).reduce((s, e) => s + e.amount, 0);
+          const catPercent = Math.round((catTotal / totalSpent) * 100);
+          if (catTotal === 0) return '';
+          return `
+            <div>
+              <div class="flex justify-between items-center text-xs mb-1">
+                <span class="font-bold text-slate-700">${getCategoryIcon(cat)} ${cat}</span>
+                <span class="text-slate-500 font-semibold">${formatNumber(catTotal)} تومان (${catPercent}٪)</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-emerald-500 rounded-full" style="width: ${catPercent}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // رندر لیست تراکنش‌ها با فیلتر
+      const filterVal = document.getElementById('filterCategory').value;
+      const filtered = filterVal === 'همه' ? expenses : expenses.filter(e => e.category === filterVal);
+      const listEl = document.getElementById('expenseList');
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<p class="text-sm text-slate-400 py-8 text-center">تراکنشی برای نمایش وجود ندارد.</p>`;
+      } else {
+        listEl.innerHTML = filtered.map(item => `
+          <div class="py-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-lg shrink-0">
+                ${getCategoryIcon(item.category)}
+              </div>
+              <div>
+                <p class="text-sm font-bold text-slate-900">${item.title}</p>
+                <p class="text-xs text-slate-400">${item.category} • ${item.date}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <span class="text-sm font-extrabold text-rose-600">${formatNumber(item.amount)}- تومان</span>
+              <button
+                type="button"
+                onclick="deleteExpense(${item.id})"
+                title="حذف هزینه"
+                class="text-xs text-slate-400 hover:text-rose-600 px-2 py-1 rounded-lg hover:bg-rose-50 transition cursor-pointer"
+              >
+                حذف
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // اجرای اولیه هنگام باز شدن صفحه
+    renderApp();
+  </script>
+</body>
+</html>
