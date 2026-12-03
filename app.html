@@ -34,6 +34,13 @@
       <div class="flex items-center gap-2 sm:gap-3">
         <button
           type="button"
+          onclick="openProModal()"
+          class="text-xs sm:text-sm font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 px-3.5 py-2 rounded-xl transition cursor-pointer"
+        >
+          نسخه ویژه ✨
+        </button>
+        <button
+          type="button"
           onclick="openBudgetModal()"
           class="text-xs sm:text-sm font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3.5 py-2 rounded-xl transition cursor-pointer"
         >
@@ -485,6 +492,77 @@
 
     // اجرای اولیه هنگام باز شدن صفحه
     renderApp();
+  </script>
+
+
+  <!-- مودال معرفی نسخه ویژه (Pro) -->
+  <div
+    id="proModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-white text-slate-900 w-full max-w-md rounded-3xl p-6 shadow-2xl border border-slate-100 text-right">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-800">
+          امکانات حرفه‌ای حساب‌یار Pro
+        </span>
+        <button
+          type="button"
+          onclick="closeProModal()"
+          class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <h3 class="text-xl font-black text-slate-900 mb-2">
+        کنترل دقیق‌تر با ابزارهای نسخه ویژه
+      </h3>
+      <p class="text-xs text-slate-500 leading-relaxed mb-4">
+        این بخش به‌عنوان پیش‌نمایش مدل درآمدزایی محصول طراحی شده تا نشان دهد چگونه قابلیت‌های پیشرفته از امکانات پایه تفکیک می‌شوند:
+      </p>
+
+      <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 mb-6">
+        <li class="flex items-center gap-2">
+          <span class="text-emerald-600 font-bold">✓</span>
+          <span>تعیین سقف بودجه مستقل برای هر دسته‌بندی</span>
+        </li>
+        <li class="flex items-center gap-2">
+          <span class="text-emerald-600 font-bold">✓</span>
+          <span>خروجی گرفتن از گزارش‌ها و پشتیبان‌گیری از اطلاعات</span>
+        </li>
+        <li class="flex items-center gap-2">
+          <span class="text-emerald-600 font-bold">✓</span>
+          <span>ثبت درآمد و محاسبه میزان پس‌انداز خالص ماهانه</span>
+        </li>
+      </ul>
+
+      <div class="flex gap-2.5">
+        <button
+          type="button"
+          onclick="closeProModal()"
+          class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition cursor-pointer"
+        >
+          متوجه شدم
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const proModal = document.getElementById('proModal');
+    function openProModal() {
+      proModal.classList.remove('hidden');
+      proModal.classList.add('flex');
+    }
+    function closeProModal() {
+      proModal.classList.add('hidden');
+      proModal.classList.remove('flex');
+    }
+    window.addEventListener('click', function (e) {
+      if (e.target === proModal) closeProModal();
+    });
   </script>
 </body>
 </html>
